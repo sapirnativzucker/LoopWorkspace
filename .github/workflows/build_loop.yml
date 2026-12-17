@@ -17,7 +17,7 @@ env:
 jobs:
   # use a single runner for these sequential steps
   check_status:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     name: Check status to decide whether to build
     permissions:
       contents: write
@@ -190,7 +190,7 @@ jobs:
   build:
     name: Build
     needs: [check_certs, check_status]
-    runs-on: macos-15
+    runs-on: xcode-27
     permissions:
       contents: write
     if:
